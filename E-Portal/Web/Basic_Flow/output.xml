@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.12.3 on linux)" generated="2025-08-18T17:24:38.302670" rpa="false" schemaversion="5">
+<suite id="s1" name="Testcase-E-Portal" source="/home/tleuser/robot-framwork/non-agent/E-Portal/Web/Basic_Flow/Testcase-E-Portal.robot">
+<test id="s1-t1" name="TestCase" line="8">
+<kw name="Open E-Portal" owner="CommonKeywords">
+<kw name="Set Up Browser Fullscreen" owner="CommonKeywords">
+<kw name="Set Browser Timeout">
+<msg time="2025-08-18T17:24:38.370916" level="FAIL">No keyword with name 'Set Browser Timeout' found.</msg>
+<arg>${browser_timeout_new_context}</arg>
+<status status="FAIL" start="2025-08-18T17:24:38.370882" elapsed="0.000088">No keyword with name 'Set Browser Timeout' found.</status>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<var>${active_context}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.371119" elapsed="0.000022"/>
+</kw>
+<kw name="Get Variable Value" owner="BuiltIn">
+<var>${active_context_list}</var>
+<arg>$CONTEXT_LIST</arg>
+<arg>${active_context}</arg>
+<doc>Returns variable value or ``default`` if the variable does not exist.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.371249" elapsed="0.000020"/>
+</kw>
+<kw name="Get Length" owner="BuiltIn">
+<var>${active_context_length}</var>
+<arg>${active_context_list}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.371359" elapsed="0.000018"/>
+</kw>
+<if>
+<branch type="IF" condition="${active_context_length} == 0">
+<kw name="New Browser">
+<arg>browser=${browser}</arg>
+<arg>headless=${headless}</arg>
+<arg>downloadsPath=${downloads_path}</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.371561" elapsed="0.000018"/>
+</kw>
+<kw name="New Context">
+<var>${id_context}</var>
+<arg>acceptDownloads=${True}</arg>
+<arg>ignoreHTTPSErrors=${ignore_ssl_certificate}</arg>
+<arg>viewport=${window_fullscreen_size}</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.371676" elapsed="0.000016"/>
+</kw>
+<status status="NOT RUN" start="2025-08-18T17:24:38.371450" elapsed="0.000272"/>
+</branch>
+<branch type="ELSE">
+<kw name="New Context">
+<var>${id_context}</var>
+<arg>acceptDownloads=${True}</arg>
+<arg>ignoreHTTPSErrors=${ignore_ssl_certificate}</arg>
+<arg>viewport=${window_fullscreen_size}</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.371840" elapsed="0.000016"/>
+</kw>
+<status status="NOT RUN" start="2025-08-18T17:24:38.371750" elapsed="0.000136"/>
+</branch>
+<status status="NOT RUN" start="2025-08-18T17:24:38.371427" elapsed="0.000484"/>
+</if>
+<kw name="Append To List" owner="Collections">
+<arg>${active_context_list}</arg>
+<arg>${id_context}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.371997" elapsed="0.000017"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>\${CONTEXT_LIST}</arg>
+<arg>${active_context_list}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.372105" elapsed="0.000017"/>
+</kw>
+<return>
+<value>${id_context}</value>
+<status status="NOT RUN" start="2025-08-18T17:24:38.372161" elapsed="0.000018"/>
+</return>
+<tag>keyword_action</tag>
+<doc>browser=chromium (Google Chrome, Microsoft Edge (since 2020), Opera)
+browser=firefox (Mozilla Firefox)
+browser=webkit (Apple Safari, Mail, AppStore on MacOS and iOS)</doc>
+<status status="FAIL" start="2025-08-18T17:24:38.368439" elapsed="0.003840">No keyword with name 'Set Browser Timeout' found.</status>
+</kw>
+<kw name="New Page">
+<arg>https://sit-eportal.thailife.com/selling/#/home</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.372385" elapsed="0.000017"/>
+</kw>
+<status status="FAIL" start="2025-08-18T17:24:38.368016" elapsed="0.004460">No keyword with name 'Set Browser Timeout' found.</status>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.372595" elapsed="0.000018"/>
+</kw>
+<kw name="Click Critical Illness Plan" owner="Quotation">
+<status status="NOT RUN" start="2025-08-18T17:24:38.372760" elapsed="0.000031"/>
+</kw>
+<kw name="Click Calculator1" owner="Quotation">
+<status status="NOT RUN" start="2025-08-18T17:24:38.372919" elapsed="0.000022"/>
+</kw>
+<kw name="Select Prospect Prename" owner="Quotation">
+<arg>นาย</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.373108" elapsed="0.000031"/>
+</kw>
+<kw name="Input First Name" owner="Quotation">
+<arg>ทดสอบ</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.373268" elapsed="0.000024"/>
+</kw>
+<kw name="Input Last Name" owner="Quotation">
+<arg>ระบบ</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.373412" elapsed="0.000020"/>
+</kw>
+<kw name="Input Day" owner="Quotation">
+<arg>02</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.373548" elapsed="0.000020"/>
+</kw>
+<kw name="Input Month" owner="Quotation">
+<arg>01</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.373681" elapsed="0.000019"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.373823" elapsed="0.000018"/>
+</kw>
+<kw name="Input Year" owner="Quotation">
+<arg>1997</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.373970" elapsed="0.000021"/>
+</kw>
+<kw name="Input E-Mail" owner="Quotation">
+<arg>montree.boo@thailife.com</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.374106" elapsed="0.000020"/>
+</kw>
+<kw name="Input Phone" owner="Quotation">
+<arg>0947563521</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.374240" elapsed="0.000020"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.374362" elapsed="0.000017"/>
+</kw>
+<kw name="Select Occupation" owner="Quotation">
+<arg>คนงานโรงโม่หิน / คนงานปฏิบัติงาน</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.374506" elapsed="0.000026"/>
+</kw>
+<kw name="Click PrivacyPolicy" owner="Quotation">
+<status status="NOT RUN" start="2025-08-18T17:24:38.374647" elapsed="0.000019"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.374760" elapsed="0.000017"/>
+</kw>
+<kw name="Click Submit" owner="Quotation">
+<status status="NOT RUN" start="2025-08-18T17:24:38.374971" elapsed="0.000022"/>
+</kw>
+<kw name="Test Get OTP From DB">
+<status status="NOT RUN" start="2025-08-18T17:24:38.375105" elapsed="0.000017"/>
+</kw>
+<kw name="Select Package" owner="Quotation">
+<arg>package1Label</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.375237" elapsed="0.000020"/>
+</kw>
+<kw name="Confirm Package" owner="Quotation">
+<status status="NOT RUN" start="2025-08-18T17:24:38.375369" elapsed="0.000020"/>
+</kw>
+<kw name="Click To See SalqQuotation" owner="Quotation">
+<status status="NOT RUN" start="2025-08-18T17:24:38.375501" elapsed="0.000019"/>
+</kw>
+<kw name="Confirm data" owner="Quotation">
+<status status="NOT RUN" start="2025-08-18T17:24:38.375636" elapsed="0.000020"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.375760" elapsed="0.000019"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>30s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.375878" elapsed="0.000018"/>
+</kw>
+<kw name="e-kyc" owner="Quotation">
+<status status="NOT RUN" start="2025-08-18T17:24:38.376053" elapsed="0.000021"/>
+</kw>
+<kw name="Promocode part one" owner="Quotation">
+<arg>1234</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.376189" elapsed="0.000020"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.376306" elapsed="0.000018"/>
+</kw>
+<kw name="Input Height E-Portal" owner="application_form">
+<arg>180</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.376509" elapsed="0.000022"/>
+</kw>
+<kw name="Input Weight E-Portal" owner="application_form">
+<arg>60</arg>
+<status status="NOT RUN" start="2025-08-18T17:24:38.376656" elapsed="0.000020"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>50s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.376775" elapsed="0.000018"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-08-18T17:24:38.376890" elapsed="0.000021"/>
+</kw>
+<status status="FAIL" start="2025-08-18T17:24:38.367319" elapsed="0.009953">No keyword with name 'Set Browser Timeout' found.</status>
+</test>
+<status status="FAIL" start="2025-08-18T17:24:38.303480" elapsed="0.075587"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Testcase-E-Portal" id="s1" pass="0" fail="1" skip="0">Testcase-E-Portal</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-08-18T17:24:38.343626" level="ERROR">Error in file '/home/tleuser/robot-framwork/non-agent/E-Portal/Web/Resource/Keywords/CommonKeywords.robot' on line 10: Importing library 'Browser' failed: ModuleNotFoundError: No module named 'Browser'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /home/tleuser/.local/share/pipx/venvs/robotframework/bin
+  /usr/lib/python312.zip
+  /usr/lib/python3.12
+  /usr/lib/python3.12/lib-dynload
+  /home/tleuser/.local/share/pipx/venvs/robotframework/lib/python3.12/site-packages
+  /home/tleuser/.local/share/pipx/shared/lib/python3.12/site-packages</msg>
+<msg time="2025-08-18T17:24:38.366806" level="ERROR">Error in file '/home/tleuser/robot-framwork/non-agent/E-Portal/Web/Resource/Keywords/application_form.robot' on line 4: Importing library '/home/tleuser/robot-framwork/non-agent/E-Portal/Web/Resource/Keywords/OtpMobileDbLibrary.py' failed: ModuleNotFoundError: No module named 'psycopg2'
+Traceback (most recent call last):
+  File "/home/tleuser/robot-framwork/non-agent/E-Portal/Web/Resource/Keywords/OtpMobileDbLibrary.py", line 1, in &lt;module&gt;
+    import psycopg2
+PYTHONPATH:
+  /home/tleuser/robot-framwork/non-agent/E-Portal/Web/Resource/Keywords
+  /home/tleuser/.local/share/pipx/venvs/robotframework/bin
+  /usr/lib/python312.zip
+  /usr/lib/python3.12
+  /usr/lib/python3.12/lib-dynload
+  /home/tleuser/.local/share/pipx/venvs/robotframework/lib/python3.12/site-packages
+  /home/tleuser/.local/share/pipx/shared/lib/python3.12/site-packages</msg>
+</errors>
+</robot>

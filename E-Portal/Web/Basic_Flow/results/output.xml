@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.8.10 on linux)" generated="2025-06-19T15:40:04.954670" rpa="false" schemaversion="5">
+<suite id="s1" name="E Selling Case" source="/home/tluser/rb-fw/E-Portal/Web/Basic_Flow/E_Selling_Case.robot">
+<test id="s1-t1" name="TestCase" line="7">
+<msg time="2025-06-19T15:40:05.677873" level="DEBUG">[]</msg>
+<kw name="Open E-Portal" owner="CommonKeywords">
+<kw name="Set Up Browser Fullscreen" owner="CommonKeywords">
+<kw name="Set Browser Timeout" owner="Browser">
+<msg time="2025-06-19T15:40:05.691010" level="DEBUG">Suppress error Error: Browser has been closed. when setting timeout.</msg>
+<arg>${browser_timeout_new_context}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2025-06-19T15:40:05.682177" elapsed="0.009077"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2025-06-19T15:40:05.691964" level="INFO">${active_context} = []</msg>
+<var>${active_context}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2025-06-19T15:40:05.691626" elapsed="0.000408"/>
+</kw>
+<kw name="Get Variable Value" owner="BuiltIn">
+<msg time="2025-06-19T15:40:05.693616" level="INFO">${active_context_list} = []</msg>
+<var>${active_context_list}</var>
+<arg>$CONTEXT_LIST</arg>
+<arg>${active_context}</arg>
+<doc>Returns variable value or ``default`` if the variable does not exist.</doc>
+<status status="PASS" start="2025-06-19T15:40:05.692303" elapsed="0.001375"/>
+</kw>
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2025-06-19T15:40:05.694216" level="INFO">Length is 0.</msg>
+<msg time="2025-06-19T15:40:05.694369" level="INFO">${active_context_length} = 0</msg>
+<var>${active_context_length}</var>
+<arg>${active_context_list}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2025-06-19T15:40:05.693942" elapsed="0.000479"/>
+</kw>
+<if>
+<branch type="IF" condition="${active_context_length} == 0">
+<kw name="New Browser" owner="Browser">
+<msg time="2025-06-19T15:40:05.696263" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/tluser/rb-fw/E-Portal/Web/Basic_Flow/results/browser/traces/3bfecefc-a9e7-4674-8e66-83d914932dc9"}</msg>
+<msg time="2025-06-19T15:40:06.035729" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/tluser/rb-fw/E-Portal/Web/Basic_Flow/results/browser/traces/3bfecefc-a9e7-4674-8e66-83d914932dc9"}</msg>
+<arg>browser=${browser}</arg>
+<arg>headless=${headless}</arg>
+<arg>downloadsPath=${downloads_path}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2025-06-19T15:40:05.695059" elapsed="0.341029"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2025-06-19T15:40:06.038670" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "height": 1000,
+    "width": 1900
+  }
+}</msg>
+<msg time="2025-06-19T15:40:06.056621" level="INFO">Successfully created context. </msg>
+<msg time="2025-06-19T15:40:06.056745" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'height': 1000, 'width': 1900}}</msg>
+<msg time="2025-06-19T15:40:06.056955" level="INFO">${id_context} = context=96c47422-13c0-4d1b-a3b7-bd0c758db14e</msg>
+<var>${id_context}</var>
+<arg>acceptDownloads=${True}</arg>
+<arg>ignoreHTTPSErrors=${ignore_ssl_certificate}</arg>
+<arg>viewport=${window_fullscreen_size}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2025-06-19T15:40:06.036629" elapsed="0.020387"/>
+</kw>
+<status status="PASS" start="2025-06-19T15:40:05.694640" elapsed="0.362519"/>
+</branch>
+<branch type="ELSE">
+<kw name="New Context" owner="Browser">
+<var>${id_context}</var>
+<arg>acceptDownloads=${True}</arg>
+<arg>ignoreHTTPSErrors=${ignore_ssl_certificate}</arg>
+<arg>viewport=${window_fullscreen_size}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="NOT RUN" start="2025-06-19T15:40:06.057563" elapsed="0.000070"/>
+</kw>
+<status status="NOT RUN" start="2025-06-19T15:40:06.057261" elapsed="0.000468"/>
+</branch>
+<status status="PASS" start="2025-06-19T15:40:05.694578" elapsed="0.363209"/>
+</if>
+<kw name="Append To List" owner="Collections">
+<arg>${active_context_list}</arg>
+<arg>${id_context}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2025-06-19T15:40:06.057972" elapsed="0.000353"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2025-06-19T15:40:06.059087" level="INFO">${CONTEXT_LIST} = ['context=96c47422-13c0-4d1b-a3b7-bd0c758db14e']</msg>
+<arg>\${CONTEXT_LIST}</arg>
+<arg>${active_context_list}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2025-06-19T15:40:06.058624" elapsed="0.000557"/>
+</kw>
+<return>
+<value>${id_context}</value>
+<status status="PASS" start="2025-06-19T15:40:06.059304" elapsed="0.000101"/>
+</return>
+<tag>keyword_action</tag>
+<doc>browser=chromium (Google Chrome, Microsoft Edge (since 2020), Opera)
+browser=firefox (Mozilla Firefox)
+browser=webkit (Apple Safari, Mail, AppStore on MacOS and iOS)</doc>
+<status status="PASS" start="2025-06-19T15:40:05.680240" elapsed="0.379392"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2025-06-19T15:40:08.345241" level="INFO">Successfully initialized new page object and opened url: https://sit-eportal.thailife.com/selling/#/home</msg>
+<msg time="2025-06-19T15:40:08.345434" level="DEBUG">Video is not enabled.</msg>
+<arg>https://sit-eportal.thailife.com/selling/#/home</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2025-06-19T15:40:06.059871" elapsed="2.285745"/>
+</kw>
+<status status="PASS" start="2025-06-19T15:40:05.679209" elapsed="2.666617"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-06-19T15:40:11.346738" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-06-19T15:40:08.346186" elapsed="3.000796"/>
+</kw>
+<kw name="Click Critical Illness Plan" owner="Quotation">
+<kw name="Click" owner="Browser">
+<msg time="2025-06-19T15:40:11.349269" level="INFO">Clicks the element 'xpath=//button[contains(@class,"btn-next") and contains(@class,"btn-ecom-theme")]'.</msg>
+<msg time="2025-06-19T15:40:11.350982" level="DEBUG">Click options are: {"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}</msg>
+<msg time="2025-06-19T15:40:11.518834" level="DEBUG">Clicked element: 'xpath=//button[contains(@class,"btn-next") and contains(@class,"btn-ecom-theme")]' with options: '{"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}' successfully.</msg>
+<arg>xpath=//button[contains(@class,"btn-next") and contains(@class,"btn-ecom-theme")]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:11.348397" elapsed="0.171035"/>
+</kw>
+<status status="PASS" start="2025-06-19T15:40:11.347631" elapsed="0.172334"/>
+</kw>
+<kw name="Click Calculator1" owner="Quotation">
+<kw name="Click" owner="Browser">
+<msg time="2025-06-19T15:40:11.524269" level="INFO">Clicks the element '//button[contains(text(),"คำนวณเบี้ยประกัน")]'.</msg>
+<msg time="2025-06-19T15:40:11.530016" level="DEBUG">Click options are: {"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}</msg>
+<msg time="2025-06-19T15:40:12.302151" level="DEBUG">Clicked element: '//button[contains(text(),"คำนวณเบี้ยประกัน")]' with options: '{"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}' successfully.</msg>
+<arg>//button[contains(text(),"คำนวณเบี้ยประกัน")]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:11.522477" elapsed="0.779950"/>
+</kw>
+<status status="PASS" start="2025-06-19T15:40:11.521035" elapsed="0.781636"/>
+</kw>
+<kw name="Select Prospect Prename" owner="Quotation">
+<kw name="Click" owner="Browser">
+<msg time="2025-06-19T15:40:12.306041" level="INFO">Clicks the element 'xpath=//input[@aria-label="เลือกคำนำหน้า"]'.</msg>
+<msg time="2025-06-19T15:40:12.307839" level="DEBUG">Click options are: {"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}</msg>
+<msg time="2025-06-19T15:40:13.812654" level="DEBUG">Clicked element: 'xpath=//input[@aria-label="เลือกคำนำหน้า"]' with options: '{"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}' successfully.</msg>
+<arg>xpath=//input[@aria-label="เลือกคำนำหน้า"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:12.304545" elapsed="1.508375"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-06-19T15:40:13.814044" level="INFO">Fills the text 'นาย' in the given field.</msg>
+<msg time="2025-06-19T15:40:13.837139" level="DEBUG">Fill text นาย on xpath=//input[@aria-label="เลือกคำนำหน้า"] with force: false</msg>
+<arg>xpath=//input[@aria-label="เลือกคำนำหน้า"]</arg>
+<arg>${prename}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:13.813301" elapsed="0.024095"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-06-19T15:40:13.852882" level="INFO">Waited for Element with selector xpath=//div[@id="suggestions"]//*[text()="นาย"] at state visible</msg>
+<arg>xpath=//div[@id="suggestions"]//*[text()="${prename}"]</arg>
+<arg>visible</arg>
+<arg>timeout=5s</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-06-19T15:40:13.837777" elapsed="0.015384"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2025-06-19T15:40:13.854359" level="INFO">Clicks the element 'xpath=//div[@id="suggestions"]//*[text()="นาย"]'.</msg>
+<msg time="2025-06-19T15:40:13.855792" level="DEBUG">Click options are: {"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}</msg>
+<msg time="2025-06-19T15:40:13.948471" level="DEBUG">Clicked element: 'xpath=//div[@id="suggestions"]//*[text()="นาย"]' with options: '{"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}' successfully.</msg>
+<arg>xpath=//div[@id="suggestions"]//*[text()="${prename}"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:13.853544" elapsed="0.095213"/>
+</kw>
+<arg>นาย</arg>
+<status status="PASS" start="2025-06-19T15:40:12.303399" elapsed="1.645587"/>
+</kw>
+<kw name="Input First Name" owner="Quotation">
+<kw name="Type Text" owner="Browser">
+<msg time="2025-06-19T15:40:13.951177" level="INFO">Types the text 'เทส' in the given field.</msg>
+<msg time="2025-06-19T15:40:14.010514" level="DEBUG">Typed text "เทส" on "//div//input[@formcontrolname="firstname"]"</msg>
+<arg>//div//input[@formcontrolname="firstname"]</arg>
+<arg>${name}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:13.950159" elapsed="0.060797"/>
+</kw>
+<arg>เทส</arg>
+<status status="PASS" start="2025-06-19T15:40:13.949464" elapsed="0.061847"/>
+</kw>
+<kw name="Input Last Name" owner="Quotation">
+<kw name="Type Text" owner="Browser">
+<msg time="2025-06-19T15:40:14.014293" level="INFO">Types the text 'เทส' in the given field.</msg>
+<msg time="2025-06-19T15:40:14.071816" level="DEBUG">Typed text "เทส" on "//div//input[@formcontrolname="lastname"]"</msg>
+<arg>//div//input[@formcontrolname="lastname"]</arg>
+<arg>${lname}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:14.013052" elapsed="0.059267"/>
+</kw>
+<arg>เทส</arg>
+<status status="PASS" start="2025-06-19T15:40:14.012017" elapsed="0.060752"/>
+</kw>
+<kw name="Input E-Mail" owner="Quotation">
+<kw name="Type Text" owner="Browser">
+<msg time="2025-06-19T15:40:14.076294" level="INFO">Types the text 'montree.boo@thailife.com' in the given field.</msg>
+<msg time="2025-06-19T15:40:14.352044" level="DEBUG">Typed text "montree.boo@thailife.com" on "//div//input[@formcontrolname="email"]"</msg>
+<arg>//div//input[@formcontrolname="email"]</arg>
+<arg>${email}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:14.074800" elapsed="0.277615"/>
+</kw>
+<arg>montree.boo@thailife.com</arg>
+<status status="PASS" start="2025-06-19T15:40:14.073597" elapsed="0.279150"/>
+</kw>
+<kw name="Input Phone" owner="Quotation">
+<kw name="Type Text" owner="Browser">
+<msg time="2025-06-19T15:40:14.355569" level="INFO">Types the text '0992263861' in the given field.</msg>
+<msg time="2025-06-19T15:40:14.540333" level="DEBUG">Typed text "0992263861" on "//div//input[@formcontrolname="phone"]"</msg>
+<arg>//div//input[@formcontrolname="phone"]</arg>
+<arg>${phone}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:14.354290" elapsed="0.186374"/>
+</kw>
+<arg>0992263861</arg>
+<status status="PASS" start="2025-06-19T15:40:14.353377" elapsed="0.187604"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-06-19T15:40:15.542580" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-06-19T15:40:14.541589" elapsed="1.001790"/>
+</kw>
+<kw name="Select Occupation" owner="Quotation">
+<kw name="Click" owner="Browser">
+<msg time="2025-06-19T15:40:15.548707" level="INFO">Clicks the element 'xpath=//input[@placeholder="อาชีพ / ลักษณะงาน"]'.</msg>
+<msg time="2025-06-19T15:40:15.552384" level="DEBUG">Click options are: {"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}</msg>
+<msg time="2025-06-19T15:40:15.808789" level="DEBUG">Clicked element: 'xpath=//input[@placeholder="อาชีพ / ลักษณะงาน"]' with options: '{"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}' successfully.</msg>
+<arg>xpath=//input[@placeholder="อาชีพ / ลักษณะงาน"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:15.546892" elapsed="0.262265"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-06-19T15:40:15.810397" level="INFO">Fills the text 'คนงานโรงโม่หิน / คนงานปฏิบัติงาน' in the given field.</msg>
+<msg time="2025-06-19T15:40:15.831391" level="DEBUG">Fill text คนงานโรงโม่หิน / คนงานปฏิบัติงาน on xpath=//input[@placeholder="อาชีพ / ลักษณะงาน"] with force: false</msg>
+<arg>xpath=//input[@placeholder="อาชีพ / ลักษณะงาน"]</arg>
+<arg>${occupation}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:15.809633" elapsed="0.021980"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-06-19T15:40:15.843917" level="INFO">Waited for Element with selector xpath=//div[@id="calculateInsure"]//*[text()="คนงานโรงโม่หิน / คนงานปฏิบัติงาน"] at state visible</msg>
+<arg>xpath=//div[@id="calculateInsure"]//*[text()="${occupation}"]</arg>
+<arg>visible</arg>
+<arg>timeout=5s</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-06-19T15:40:15.831981" elapsed="0.012200"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2025-06-19T15:40:15.845343" level="INFO">Clicks the element 'xpath=//div[@id="calculateInsure"]//*[text()="คนงานโรงโม่หิน / คนงานปฏิบัติงาน"]'.</msg>
+<msg time="2025-06-19T15:40:15.846586" level="DEBUG">Click options are: {"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}</msg>
+<msg time="2025-06-19T15:40:15.948303" level="DEBUG">Clicked element: 'xpath=//div[@id="calculateInsure"]//*[text()="คนงานโรงโม่หิน / คนงานปฏิบัติงาน"]' with options: '{"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}' successfully.</msg>
+<arg>xpath=//div[@id="calculateInsure"]//*[text()="${occupation}"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:15.844557" elapsed="0.104072"/>
+</kw>
+<arg>คนงานโรงโม่หิน / คนงานปฏิบัติงาน</arg>
+<status status="PASS" start="2025-06-19T15:40:15.545014" elapsed="0.403884"/>
+</kw>
+<kw name="Click PrivacyPolicy" owner="Quotation">
+<kw name="Click" owner="Browser">
+<msg time="2025-06-19T15:40:15.951190" level="INFO">Clicks the element 'xpath=//*[@id="privacyPolicy"]'.</msg>
+<msg time="2025-06-19T15:40:15.952965" level="DEBUG">Click options are: {"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}</msg>
+<msg time="2025-06-19T15:40:16.088099" level="DEBUG">Clicked element: 'xpath=//*[@id="privacyPolicy"]' with options: '{"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}' successfully.</msg>
+<arg>xpath=//*[@id="privacyPolicy"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:15.950136" elapsed="0.138755"/>
+</kw>
+<status status="PASS" start="2025-06-19T15:40:15.949436" elapsed="0.140010"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-06-19T15:40:26.091592" level="INFO">Slept 10 seconds.</msg>
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-06-19T15:40:16.090384" elapsed="10.001676"/>
+</kw>
+<kw name="Click Submit" owner="Quotation">
+<kw name="Click" owner="Browser">
+<msg time="2025-06-19T15:40:26.096496" level="INFO">Clicks the element '//*[@id="calculateInsure"]/app-online-insurance/div/div/div/div[2]/div/div[2]/form/div/div[16]/button'.</msg>
+<msg time="2025-06-19T15:40:26.099834" level="DEBUG">Click options are: {"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}</msg>
+<msg time="2025-06-19T15:40:26.230044" level="DEBUG">Clicked element: '//*[@id="calculateInsure"]/app-online-insurance/div/div/div/div[2]/div/div[2]/form/div/div[16]/button' with options: '{"button": "left", "clickCount": 1, "force": false, "noWaitAfter": false, "trial": false}' successfully.</msg>
+<arg>//*[@id="calculateInsure"]/app-online-insurance/div/div/div/div[2]/div/div[2]/form/div/div[16]/button</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-06-19T15:40:26.094789" elapsed="0.135810"/>
+</kw>
+<status status="PASS" start="2025-06-19T15:40:26.093277" elapsed="0.137825"/>
+</kw>
+<kw name="Get OTP From Gmail" owner="CommonKeywords">
+<kw name="Open Mailbox">
+<msg time="2025-06-19T15:40:26.246778" level="FAIL">No keyword with name 'Open Mailbox' found.</msg>
+<arg>imap.gmail.com</arg>
+<arg>${EMAIL}</arg>
+<arg>${PASSWORD}</arg>
+<status status="FAIL" start="2025-06-19T15:40:26.246431" elapsed="0.000596">No keyword with name 'Open Mailbox' found.</status>
+</kw>
+<kw name="Wait For Email">
+<arg>SUBJECT "${SUBJECT}"</arg>
+<arg>60</arg>
+<status status="NOT RUN" start="2025-06-19T15:40:26.247799" elapsed="0.000171"/>
+</kw>
+<kw name="Get Latest Email Body">
+<var>${BODY}</var>
+<status status="NOT RUN" start="2025-06-19T15:40:26.248577" elapsed="0.000154"/>
+</kw>
+<kw name="Fetch From Left" owner="String">
+<var>${OTP}</var>
+<arg>${BODY}</arg>
+<arg>รหัส OTP ของท่านคือ</arg>
+<doc>Returns contents of the ``string`` before the first occurrence of ``marker``.</doc>
+<status status="NOT RUN" start="2025-06-19T15:40:26.249288" elapsed="0.000167"/>
+</kw>
+<kw name="Fetch From Right" owner="String">
+<var>${OTP}</var>
+<arg>${OTP}</arg>
+<arg>รหัสทดสอบคือ</arg>
+<doc>Returns contents of the ``string`` after the last occurrence of ``marker``.</doc>
+<status status="NOT RUN" start="2025-06-19T15:40:26.250038" elapsed="0.000158"/>
+</kw>
+<kw name="Strip String" owner="String">
+<var>${OTP}</var>
+<arg>${OTP}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="NOT RUN" start="2025-06-19T15:40:26.250800" elapsed="0.000162"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>OTP is ${OTP}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2025-06-19T15:40:26.251520" elapsed="0.000155"/>
+</kw>
+<kw name="Close Mailbox">
+<status status="NOT RUN" start="2025-06-19T15:40:26.252237" elapsed="0.000151"/>
+</kw>
+<return>
+<value>${OTP}</value>
+<status status="NOT RUN" start="2025-06-19T15:40:26.252622" elapsed="0.000136"/>
+</return>
+<var>${otp}</var>
+<status status="FAIL" start="2025-06-19T15:40:26.232294" elapsed="0.020942">No keyword with name 'Open Mailbox' found.</status>
+</kw>
+<kw name="Fill OTP" owner="CommonKeywords">
+<arg>${otp}</arg>
+<status status="NOT RUN" start="2025-06-19T15:40:26.254410" elapsed="0.000207"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-06-19T15:40:26.255341" elapsed="0.000171"/>
+</kw>
+<msg time="2025-06-19T15:40:26.271412" level="DEBUG">[
+  {
+    "type": "chromium",
+    "id": "browser=bb52604b-47f2-4027-978b-26c6907b3761",
+    "contexts": [
+      {
+        "type": "context",
+        "id": "context=96c47422-13c0-4d1b-a3b7-bd0c758db14e",
+        "activePage": "page=b4bce8e9-b486-40fd-89ef-71423604f894",
+        "pages": [
+          {
+            "type": "page",
+            "title": "E-Portal",
+            "url": "https://sit-eportal.thailife.com/selling/#/product-detail",
+            "id": "page=b4bce8e9-b486-40fd-89ef-71423604f894",
+            "timestamp": 1750322406.212
+          }
+        ]
+      }
+    ],
+    "activeContext": "context=96c47422-13c0-4d1b-a3b7-bd0c758db14e",
+    "activeBrowser": true
+  }
+]</msg>
+<msg time="2025-06-19T15:40:26.271820" level="INFO">Switching context to context=96c47422-13c0-4d1b-a3b7-bd0c758db14e in CURRENT</msg>
+<msg time="2025-06-19T15:40:26.289491" level="DEBUG">[
+  {
+    "type": "chromium",
+    "id": "browser=bb52604b-47f2-4027-978b-26c6907b3761",
+    "contexts": [
+      {
+        "type": "context",
+        "id": "context=96c47422-13c0-4d1b-a3b7-bd0c758db14e",
+        "activePage": "page=b4bce8e9-b486-40fd-89ef-71423604f894",
+        "pages": [
+          {
+            "type": "page",
+            "title": "E-Portal",
+            "url": "https://sit-eportal.thailife.com/selling/#/product-detail",
+            "id": "page=b4bce8e9-b486-40fd-89ef-71423604f894",
+            "timestamp": 1750322406.212
+          }
+        ]
+      }
+    ],
+    "activeContext": "context=96c47422-13c0-4d1b-a3b7-bd0c758db14e",
+    "activeBrowser": true
+  }
+]</msg>
+<msg time="2025-06-19T15:40:26.302503" level="INFO">Successfully changed active context: context=96c47422-13c0-4d1b-a3b7-bd0c758db14e</msg>
+<msg time="2025-06-19T15:40:26.319392" level="DEBUG">[
+  {
+    "type": "chromium",
+    "id": "browser=bb52604b-47f2-4027-978b-26c6907b3761",
+    "contexts": [
+      {
+        "type": "context",
+        "id": "context=96c47422-13c0-4d1b-a3b7-bd0c758db14e",
+        "activePage": "page=b4bce8e9-b486-40fd-89ef-71423604f894",
+        "pages": [
+          {
+            "type": "page",
+            "title": "E-Portal",
+            "url": "https://sit-eportal.thailife.com/selling/#/product-detail",
+            "id": "page=b4bce8e9-b486-40fd-89ef-71423604f894",
+            "timestamp": 1750322406.212
+          }
+        ]
+      }
+    ],
+    "activeContext": "context=96c47422-13c0-4d1b-a3b7-bd0c758db14e",
+    "activeBrowser": true
+  }
+]</msg>
+<msg time="2025-06-19T15:40:26.319857" level="INFO">Switching browser to CURRENT</msg>
+<msg time="2025-06-19T15:40:26.332533" level="INFO">Returned active browser id. CURRENT</msg>
+<msg time="2025-06-19T15:40:26.333150" level="INFO">Switching browser to browser=bb52604b-47f2-4027-978b-26c6907b3761</msg>
+<msg time="2025-06-19T15:40:26.344360" level="INFO">Successfully changed active browser: browser=bb52604b-47f2-4027-978b-26c6907b3761</msg>
+<msg time="2025-06-19T15:40:26.344903" level="INFO">Switching context to CURRENT in CURRENT</msg>
+<msg time="2025-06-19T15:40:26.355870" level="INFO">Returned active context id: CURRENT</msg>
+<msg time="2025-06-19T15:40:26.360214" level="INFO">Switching context to context=96c47422-13c0-4d1b-a3b7-bd0c758db14e in CURRENT</msg>
+<msg time="2025-06-19T15:40:26.379138" level="DEBUG">[
+  {
+    "type": "chromium",
+    "id": "browser=bb52604b-47f2-4027-978b-26c6907b3761",
+    "contexts": [
+      {
+        "type": "context",
+        "id": "context=96c47422-13c0-4d1b-a3b7-bd0c758db14e",
+        "activePage": "page=b4bce8e9-b486-40fd-89ef-71423604f894",
+        "pages": [
+          {
+            "type": "page",
+            "title": "E-Portal",
+            "url": "https://sit-eportal.thailife.com/selling/#/product-detail",
+            "id": "page=b4bce8e9-b486-40fd-89ef-71423604f894",
+            "timestamp": 1750322406.212
+          }
+        ]
+      }
+    ],
+    "activeContext": "context=96c47422-13c0-4d1b-a3b7-bd0c758db14e",
+    "activeBrowser": true
+  }
+]</msg>
+<msg time="2025-06-19T15:40:26.388988" level="INFO">Successfully changed active context: context=96c47422-13c0-4d1b-a3b7-bd0c758db14e</msg>
+<msg time="2025-06-19T15:40:26.461454" level="INFO">Successfully closed Context</msg>
+<status status="FAIL" start="2025-06-19T15:40:05.673547" elapsed="20.582826">No keyword with name 'Open Mailbox' found.</status>
+</test>
+<status status="FAIL" start="2025-06-19T15:40:04.955853" elapsed="21.509018"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="E Selling Case" id="s1" pass="0" fail="1" skip="0">E Selling Case</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-06-19T15:40:05.001449" level="WARN">Error in file '/home/tluser/rb-fw/E-Portal/Web/Resource/Keywords/CommonKeywords.robot' on line 300: The '[Return]' setting is deprecated. Use the 'RETURN' statement instead.</msg>
+<msg time="2025-06-19T15:40:05.021716" level="ERROR">Error in file '/home/tluser/rb-fw/E-Portal/Web/Resource/Keywords/CommonKeywords.robot' on line 5: Importing library 'ImapLibrary.IMAPLibrary' failed: ModuleNotFoundError: No module named 'ImapLibrary'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /home/tluser/.local/bin
+  /usr/lib/python38.zip
+  /usr/lib/python3.8
+  /usr/lib/python3.8/lib-dynload
+  /home/tluser/.local/lib/python3.8/site-packages
+  /usr/local/lib/python3.8/dist-packages
+  /usr/lib/python3/dist-packages</msg>
+</errors>
+</robot>

@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.8.10 on linux)" generated="2025-06-03T14:17:23.987233" rpa="false" schemaversion="5">
+<suite id="s1" name="E Selling Case" source="/home/tluser/rb-fw/ESelling/Web-sit/Basic_Flow/E_Selling_Case.robot">
+<test id="s1-t1" name="TestCase" line="7">
+<kw name="Open E-Selling Website" owner="CommonKeywords">
+<kw name="Set Up Browser Fullscreen" owner="CommonKeywords">
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${browser_timeout_new_context}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2025-06-03T14:17:25.050701" elapsed="0.009461"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2025-06-03T14:17:25.060925" level="INFO">${active_context} = []</msg>
+<var>${active_context}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2025-06-03T14:17:25.060581" elapsed="0.000434"/>
+</kw>
+<kw name="Get Variable Value" owner="BuiltIn">
+<msg time="2025-06-03T14:17:25.062596" level="INFO">${active_context_list} = []</msg>
+<var>${active_context_list}</var>
+<arg>$CONTEXT_LIST</arg>
+<arg>${active_context}</arg>
+<doc>Returns variable value or ``default`` if the variable does not exist.</doc>
+<status status="PASS" start="2025-06-03T14:17:25.061324" elapsed="0.001332"/>
+</kw>
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2025-06-03T14:17:25.063168" level="INFO">Length is 0.</msg>
+<msg time="2025-06-03T14:17:25.063320" level="INFO">${active_context_length} = 0</msg>
+<var>${active_context_length}</var>
+<arg>${active_context_list}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2025-06-03T14:17:25.062904" elapsed="0.000467"/>
+</kw>
+<if>
+<branch type="IF" condition="${active_context_length} == 0">
+<kw name="New Browser" owner="Browser">
+<msg time="2025-06-03T14:17:25.065311" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/tluser/rb-fw/ESelling/Web-sit/Basic_Flow/browser/traces/2a0221f1-0a6b-4451-b55b-15bd79595fdf"}</msg>
+<msg time="2025-06-03T14:17:26.446694" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/tluser/rb-fw/ESelling/Web-sit/Basic_Flow/browser/traces/2a0221f1-0a6b-4451-b55b-15bd79595fdf"}</msg>
+<arg>browser=${browser}</arg>
+<arg>headless=${headless}</arg>
+<arg>downloadsPath=${downloads_path}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2025-06-03T14:17:25.063971" elapsed="1.383327"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2025-06-03T14:17:26.453947" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "height": 1000,
+    "width": 1900
+  }
+}</msg>
+<msg time="2025-06-03T14:17:26.539299" level="INFO">Successfully created context. </msg>
+<msg time="2025-06-03T14:17:26.539776" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'height': 1000, 'width': 1900}}</msg>
+<msg time="2025-06-03T14:17:26.540381" level="INFO">${id_context} = context=092341d7-c998-453e-bccd-ddfb232bf6c1</msg>
+<var>${id_context}</var>
+<arg>acceptDownloads=${True}</arg>
+<arg>ignoreHTTPSErrors=${ignore_ssl_certificate}</arg>
+<arg>viewport=${window_fullscreen_size}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2025-06-03T14:17:26.448665" elapsed="0.091908"/>
+</kw>
+<status status="PASS" start="2025-06-03T14:17:25.063579" elapsed="1.477471"/>
+</branch>
+<branch type="ELSE">
+<kw name="New Context" owner="Browser">
+<var>${id_context}</var>
+<arg>acceptDownloads=${True}</arg>
+<arg>ignoreHTTPSErrors=${ignore_ssl_certificate}</arg>
+<arg>viewport=${window_fullscreen_size}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="NOT RUN" start="2025-06-03T14:17:26.542218" elapsed="0.000216"/>
+</kw>
+<status status="NOT RUN" start="2025-06-03T14:17:26.541319" elapsed="0.001433"/>
+</branch>
+<status status="PASS" start="2025-06-03T14:17:25.063522" elapsed="1.479427"/>
+</if>
+<kw name="Append To List" owner="Collections">
+<arg>${active_context_list}</arg>
+<arg>${id_context}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2025-06-03T14:17:26.543513" elapsed="0.001093"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2025-06-03T14:17:26.546721" level="INFO">${CONTEXT_LIST} = ['context=092341d7-c998-453e-bccd-ddfb232bf6c1']</msg>
+<arg>\${CONTEXT_LIST}</arg>
+<arg>${active_context_list}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2025-06-03T14:17:26.545447" elapsed="0.001561"/>
+</kw>
+<return>
+<value>${id_context}</value>
+<status status="PASS" start="2025-06-03T14:17:26.547385" elapsed="0.000404"/>
+</return>
+<tag>keyword_action</tag>
+<doc>browser=chromium (Google Chrome, Microsoft Edge (since 2020), Opera)
+browser=firefox (Mozilla Firefox)
+browser=webkit (Apple Safari, Mail, AppStore on MacOS and iOS)</doc>
+<status status="PASS" start="2025-06-03T14:17:25.048020" elapsed="1.500503"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2025-06-03T14:17:28.317907" level="INFO">Successfully initialized new page object and opened url: https://sit-partners-salestools.thailife.com/partnership-sales-tools-web/#/login</msg>
+<arg>https://sit-partners-salestools.thailife.com/partnership-sales-tools-web/#/login</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2025-06-03T14:17:26.549915" elapsed="1.768319"/>
+</kw>
+<status status="PASS" start="2025-06-03T14:17:25.047014" elapsed="3.271425"/>
+</kw>
+<kw name="Login E-Selling" owner="Login">
+<kw name="Input User ID" owner="Login">
+<kw name="Type Text" owner="Browser">
+<msg time="2025-06-03T14:17:28.321133" level="INFO">Types the text '806BN00001' in the given field.</msg>
+<arg>//ion-input[@label="รหัสผู้ใช้งาน"]//input</arg>
+<arg>${user}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-06-03T14:17:28.320310" elapsed="0.178932"/>
+</kw>
+<arg>${user}</arg>
+<status status="PASS" start="2025-06-03T14:17:28.319673" elapsed="0.179822"/>
+</kw>
+<kw name="Input Password ID" owner="Login">
+<kw name="Type Text" owner="Browser">
+<msg time="2025-06-03T14:17:28.501710" level="INFO">Types the text 'P@ssw0rd' in the given field.</msg>
+<arg>//ion-input[@label="รหัสผ่าน"]//input</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-06-03T14:17:28.500594" elapsed="0.083640"/>
+</kw>
+<arg>${password}</arg>
+<status status="PASS" start="2025-06-03T14:17:28.499896" elapsed="0.084921"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2025-06-03T14:17:28.586306" level="INFO">Clicks the element '//button[contains(text(),"เข้าสู่ระบบ")]'.</msg>
+<arg>//button[contains(text(),"เข้าสู่ระบบ")]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-06-03T14:17:28.585479" elapsed="0.070564"/>
+</kw>
+<arg>806BN00001</arg>
+<arg>P@ssw0rd</arg>
+<status status="PASS" start="2025-06-03T14:17:28.318900" elapsed="0.337668"/>
+</kw>
+<kw name="Create Prospect" owner="Quotation">
+<kw name="Click" owner="Browser">
+<msg time="2025-06-03T14:17:28.658792" level="INFO">Clicks the element '//button[contains(text(),"สร้างผู้มุ่งหวัง")]'.</msg>
+<arg>//button[contains(text(),"สร้างผู้มุ่งหวัง")]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-06-03T14:17:28.658085" elapsed="7.555302"/>
+</kw>
+<status status="PASS" start="2025-06-03T14:17:28.657474" elapsed="7.556871"/>
+</kw>
+<kw name="Select Prospect Prename" owner="Quotation">
+<kw name="Click" owner="Browser">
+<msg time="2025-06-03T14:17:36.223066" level="INFO">Clicks the element '//app-quotation//label[contains(text(),"คำนำหน้า")]/following-sibling::div//input'.</msg>
+<msg time="2025-06-03T14:17:36.266009" level="INFO">Keyword 'Take Screenshot  fail-screenshot-{index}' could not be run on failure:
+Error: Tried to take screenshot, but no page was open.</msg>
+<msg time="2025-06-03T14:17:36.266916" level="INFO">See also file:///home/tluser/rb-fw/ESelling/Web-sit/Basic_Flow/playwright-log.txt for additional details.</msg>
+<msg time="2025-06-03T14:17:36.267744" level="FAIL">Error: Could not find active page</msg>
+<arg>//app-quotation//label[contains(text(),"คำนำหน้า")]/following-sibling::div//input</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="FAIL" start="2025-06-03T14:17:36.219521" elapsed="0.067774">Error: Could not find active page</status>
+</kw>
+<kw name="Type Text" owner="Browser">
+<arg>//app-quotation//label[contains(text(),"คำนำหน้า")]/following-sibling::div//input</arg>
+<arg>${prename}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="NOT RUN" start="2025-06-03T14:17:36.289165" elapsed="0.000422"/>
+</kw>
+<kw name="Click" owner="Browser">
+<arg>//*[@id="suggestions"]//*[text()="${prename}"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="NOT RUN" start="2025-06-03T14:17:36.290866" elapsed="0.000366"/>
+</kw>
+<arg>นาย</arg>
+<status status="FAIL" start="2025-06-03T14:17:36.216538" elapsed="0.075774">Error: Could not find active page</status>
+</kw>
+<kw name="Input First Name" owner="Quotation">
+<arg>ทดสอบ</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.294230" elapsed="0.000448"/>
+</kw>
+<kw name="Input Last Name" owner="Quotation">
+<arg>ระบบ</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.296457" elapsed="0.000434"/>
+</kw>
+<kw name="Select Birthdate" owner="Quotation">
+<arg>07</arg>
+<arg>03</arg>
+<arg>2538</arg>
+<doc>เลือกวัน,เดือน,ปีเกิด</doc>
+<status status="NOT RUN" start="2025-06-03T14:17:36.298974" elapsed="0.000436"/>
+</kw>
+<kw name="Input Telno" owner="Quotation">
+<arg>0999999999</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.301304" elapsed="0.000407"/>
+</kw>
+<kw name="Input Referral Code" owner="Quotation">
+<arg>ไม่มี</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.303893" elapsed="0.000406"/>
+</kw>
+<kw name="Go Next Page" owner="Quotation">
+<status status="NOT RUN" start="2025-06-03T14:17:36.306473" elapsed="0.000534"/>
+</kw>
+<kw name="Select Occupation" owner="Quotation">
+<arg>เจ้าของโรงงาน / บริหารกิจการ</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.308850" elapsed="0.000429"/>
+</kw>
+<kw name="Select Plan" owner="Quotation">
+<arg>GA22</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.311012" elapsed="0.000351"/>
+</kw>
+<kw name="Go Next Page" owner="Quotation">
+<status status="NOT RUN" start="2025-06-03T14:17:36.313510" elapsed="0.000410"/>
+</kw>
+<kw name="Input Sum Insured" owner="Quotation">
+<arg>300000</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.315874" elapsed="0.000450"/>
+</kw>
+<kw name="Go Next Page" owner="Quotation">
+<status status="NOT RUN" start="2025-06-03T14:17:36.318499" elapsed="0.000521"/>
+</kw>
+<kw name="Go Next Page" owner="Quotation">
+<status status="NOT RUN" start="2025-06-03T14:17:36.321100" elapsed="0.000431"/>
+</kw>
+<kw name="Verify Quotation" owner="Quotation">
+<status status="NOT RUN" start="2025-06-03T14:17:36.323638" elapsed="0.000344"/>
+</kw>
+<kw name="Go Next Appform" owner="Quotation">
+<status status="NOT RUN" start="2025-06-03T14:17:36.325723" elapsed="0.000402"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-06-03T14:17:36.327938" elapsed="0.000528"/>
+</kw>
+<kw name="Select Application" owner="Appform">
+<arg>ข้อมูลทั่วไป</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.332087" elapsed="0.000571"/>
+</kw>
+<kw name="Input Height" owner="Appform">
+<arg>175</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.334977" elapsed="0.000570"/>
+</kw>
+<kw name="Input Weight" owner="Appform">
+<arg>80</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.337883" elapsed="0.000460"/>
+</kw>
+<kw name="Select Marital Status" owner="Appform">
+<arg>โสด</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.340553" elapsed="0.000352"/>
+</kw>
+<kw name="Select Name Change" owner="Appform">
+<arg>ไม่เคย</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.342925" elapsed="0.000399"/>
+</kw>
+<kw name="Input Citizen ID" owner="Appform">
+<arg>1103701653345</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.344694" elapsed="0.000375"/>
+</kw>
+<kw name="Select Expiry Date" owner="Appform">
+<arg>07/03/2570</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.347129" elapsed="0.000356"/>
+</kw>
+<kw name="Go Next Page Appform" owner="Appform">
+<status status="NOT RUN" start="2025-06-03T14:17:36.349393" elapsed="0.000498"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-06-03T14:17:36.351769" elapsed="0.000531"/>
+</kw>
+<kw name="Go Next Page Appform" owner="Appform">
+<status status="NOT RUN" start="2025-06-03T14:17:36.354471" elapsed="0.000480"/>
+</kw>
+<kw name="Select Application" owner="Appform">
+<arg>ประวัติสุขภาพ</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.358285" elapsed="0.000399"/>
+</kw>
+<kw name="Select Health Step One">
+<arg>ไม่มี</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.360724" elapsed="0.000459"/>
+</kw>
+<kw name="Select Health Step Two">
+<status status="NOT RUN" start="2025-06-03T14:17:36.362705" elapsed="0.000405"/>
+</kw>
+<kw name="Select Health Step Three">
+<status status="NOT RUN" start="2025-06-03T14:17:36.365088" elapsed="0.000493"/>
+</kw>
+<kw name="Go Next Page Appform" owner="Appform">
+<status status="NOT RUN" start="2025-06-03T14:17:36.369820" elapsed="0.000487"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2025-06-03T14:17:36.371682" elapsed="0.000386"/>
+</kw>
+<kw name="Select Application" owner="Appform">
+<arg>ประวัติการทำประกัน</arg>
+<status status="NOT RUN" start="2025-06-03T14:17:36.374867" elapsed="0.000375"/>
+</kw>
+<kw name="Select Insurance History" owner="Appform">
+<status status="NOT RUN" start="2025-06-03T14:17:36.376354" elapsed="0.000221"/>
+</kw>
+<kw name="Keywords For Teardown" owner="CommonKeywords" type="TEARDOWN">
+<kw name="Run Keyword If Test Failed" owner="BuiltIn">
+<kw name="Take Screenshot" owner="Browser">
+<msg time="2025-06-03T14:17:36.419130" level="INFO">Keyword 'Take Screenshot  fail-screenshot-{index}' could not be run on failure:
+Error: Tried to take screenshot, but no page was open.</msg>
+<msg time="2025-06-03T14:17:36.419780" level="INFO">See also file:///home/tluser/rb-fw/ESelling/Web-sit/Basic_Flow/playwright-log.txt for additional details.</msg>
+<msg time="2025-06-03T14:17:36.420672" level="FAIL">Error: Tried to take screenshot, but no page was open.</msg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="FAIL" start="2025-06-03T14:17:36.384544" elapsed="0.039074">Error: Tried to take screenshot, but no page was open.</status>
+</kw>
+<arg>Take Screenshot</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="FAIL" start="2025-06-03T14:17:36.382137" elapsed="0.042475">Error: Tried to take screenshot, but no page was open.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn">
+<kw name="Get Page Source" owner="Browser">
+<msg time="2025-06-03T14:17:37.454411" level="INFO">Keyword 'Take Screenshot  fail-screenshot-{index}' could not be run on failure:
+Error: Tried to take screenshot, but no page was open.</msg>
+<msg time="2025-06-03T14:17:37.454896" level="INFO">See also file:///home/tluser/rb-fw/ESelling/Web-sit/Basic_Flow/playwright-log.txt for additional details.</msg>
+<msg time="2025-06-03T14:17:37.455486" level="FAIL">Error: No page open.</msg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Gets pages HTML source as a string.</doc>
+<status status="FAIL" start="2025-06-03T14:17:36.427179" elapsed="1.033687">Error: No page open.</status>
+</kw>
+<msg time="2025-06-03T14:17:37.461675" level="INFO">${pgs} = None</msg>
+<var>${pgs}</var>
+<arg>Get Page Source</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="FAIL" start="2025-06-03T14:17:36.425962" elapsed="1.035895">Error: No page open.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-06-03T14:17:37.464581" level="INFO">None</msg>
+<arg>${pgs}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-06-03T14:17:37.463777" elapsed="0.001129"/>
+</kw>
+<arg>Log</arg>
+<arg>${pgs}</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2025-06-03T14:17:37.462715" elapsed="0.002645"/>
+</kw>
+<kw name="Close Browser" owner="Browser">
+<msg time="2025-06-03T14:17:37.653532" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-06-03T14:17:37.466066" elapsed="0.187730"/>
+</kw>
+<status status="FAIL" start="2025-06-03T14:17:36.379020" elapsed="1.275132">Several failures occurred:
+
+1) Error: Tried to take screenshot, but no page was open.
+
+2) Error: No page open.</status>
+</kw>
+<status status="FAIL" start="2025-06-03T14:17:25.041895" elapsed="12.612463">Error: Could not find active page
+
+Also teardown failed:
+Several failures occurred:
+
+1) Error: Tried to take screenshot, but no page was open.
+
+2) Error: No page open.</status>
+</test>
+<status status="FAIL" start="2025-06-03T14:17:23.988690" elapsed="13.669292"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="E Selling Case" id="s1" pass="0" fail="1" skip="0">E Selling Case</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

@@ -1,0 +1,59 @@
+{"level":30,"time":"2025-08-18T09:44:59.465Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Listening on 127.0.0.1:41539"}
+(node:130335) DeprecationWarning: Calling start() is no longer necessary. It can be safely omitted.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/tleuser/robot-env/lib/python3.12/site-packages/Browser/wrapper/index.js:12227:15)
+    at PlaywrightServer.getActiveBrowser (/home/tleuser/robot-env/lib/python3.12/site-packages/Browser/wrapper/index.js:13124:59)
+    at PlaywrightServer.setTimeout (/home/tleuser/robot-env/lib/python3.12/site-packages/Browser/wrapper/index.js:13372:57)
+    at Object.onReceiveHalfClose (/home/tleuser/robot-env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1461:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/tleuser/robot-env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:575:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/tleuser/robot-env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:615:14)
+    at ServerHttp2Stream.<anonymous> (/home/tleuser/robot-env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:382:18)
+    at ServerHttp2Stream.emit (node:events:529:35)
+    at endReadableNT (node:internal/streams/readable:1400:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
+=============================================================
+{"level":30,"time":"2025-08-18T09:44:59.588Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method newBrowser"}
+{"level":30,"time":"2025-08-18T09:44:59.948Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Adding browser to stack: chromium, version: 139.0.7258.5"}
+{"level":30,"time":"2025-08-18T09:44:59.949Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method newBrowser"}
+{"level":30,"time":"2025-08-18T09:44:59.949Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Adding 0 contexts to browser"}
+{"level":30,"time":"2025-08-18T09:44:59.960Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method newContext"}
+{"level":30,"time":"2025-08-18T09:44:59.960Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Creating new context with options: {\"acceptDownloads\":true,\"bypassCSP\":false,\"forcedColors\":\"none\",\"ignoreHTTPSErrors\":false,\"javaScriptEnabled\":true,\"offline\":false,\"reducedMotion\":\"no-preference\",\"serviceWorkers\":\"allow\",\"viewport\":{\"height\":1000,\"width\":1900}}"}
+{"level":30,"time":"2025-08-18T09:44:59.960Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"currentBrowser: {\"name\":\"chromium\",\"browser\":{\"_type\":\"Browser\",\"_guid\":\"browser@e6a6092468540d46f27f05cad692b7f9\"},\"headless\":false,\"_contextStack\":[],\"id\":\"browser=59bd5b5c-4330-4bea-98c3-e5fe2b397a1c\"}"}
+{"level":30,"time":"2025-08-18T09:44:59.960Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Trace file: "}
+{"level":30,"time":"2025-08-18T09:44:59.976Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Setting default timeout for context context=058187b1-b568-43fc-8c90-25b8cb7d83b8 to 90000"}
+{"level":30,"time":"2025-08-18T09:44:59.977Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method newContext"}
+{"level":30,"time":"2025-08-18T09:44:59.976Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Changed active context: context=058187b1-b568-43fc-8c90-25b8cb7d83b8"}
+{"level":30,"time":"2025-08-18T09:44:59.984Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method newPage"}
+{"level":30,"time":"2025-08-18T09:44:59.984Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"currentBrowser: {\"name\":\"chromium\",\"browser\":{\"_type\":\"Browser\",\"_guid\":\"browser@e6a6092468540d46f27f05cad692b7f9\"},\"headless\":false,\"_contextStack\":[{\"id\":\"context=058187b1-b568-43fc-8c90-25b8cb7d83b8\",\"c\":{\"_type\":\"BrowserContext\",\"_guid\":\"browser-context@21e9860a0cb3f2068425f9b1f6455e5b\"},\"pageStack\":[],\"options\":{\"acceptDownloads\":true,\"bypassCSP\":false,\"forcedColors\":\"none\",\"ignoreHTTPSErrors\":false,\"javaScriptEnabled\":true,\"offline\":false,\"reducedMotion\":\"no-preference\",\"serviceWorkers\":\"allow\",\"viewport\":{\"height\":1000,\"width\":1900}},\"traceFile\":\"\"}],\"id\":\"browser=59bd5b5c-4330-4bea-98c3-e5fe2b397a1c\"}"}
+{"level":30,"time":"2025-08-18T09:45:00.165Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Video path: undefined"}
+{"level":30,"time":"2025-08-18T09:45:00.166Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Changed active page"}
+{"level":30,"time":"2025-08-18T09:45:07.400Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method newPage"}
+{"level":30,"time":"2025-08-18T09:45:11.408Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method click"}
+{"level":30,"time":"2025-08-18T09:45:11.409Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Strict mode is enabled, find Locator with //*[@id=\"navbarToggler02\"]/div/a in page."}
+{"level":30,"time":"2025-08-18T09:45:11.481Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method click"}
+{"level":30,"time":"2025-08-18T09:45:11.486Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method typeText"}
+{"level":30,"time":"2025-08-18T09:45:11.486Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Strict mode is enabled, find Locator with //div//input[@formcontrolname=\"phone\"] in page."}
+{"level":30,"time":"2025-08-18T09:45:11.635Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method typeText"}
+{"level":30,"time":"2025-08-18T09:45:11.642Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method click"}
+{"level":30,"time":"2025-08-18T09:45:11.642Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Strict mode is enabled, find Locator with //button[contains(text(),\"ตกลง\")] in page."}
+{"level":30,"time":"2025-08-18T09:45:11.910Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method click"}
+{"level":30,"time":"2025-08-18T09:45:20.260Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-08-18T09:45:20.264Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2025-08-18T09:45:20.267Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-08-18T09:45:20.270Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2025-08-18T09:45:20.273Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-08-18T09:45:20.275Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2025-08-18T09:45:20.278Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-08-18T09:45:20.283Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2025-08-18T09:45:20.287Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Changed active context: context=058187b1-b568-43fc-8c90-25b8cb7d83b8"}
+{"level":30,"time":"2025-08-18T09:45:20.287Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Changing current active page: page=fe946183-ece4-42d9-9b53-d4ec697719d1"}
+{"level":30,"time":"2025-08-18T09:45:20.287Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Changed active page"}
+{"level":30,"time":"2025-08-18T09:45:20.291Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method closeContext"}
+{"level":30,"time":"2025-08-18T09:45:20.307Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Removed page=d76de5e7-c7cc-46fa-b9fd-d3012794f4c5 from context=058187b1-b568-43fc-8c90-25b8cb7d83b8 page stack"}
+{"level":30,"time":"2025-08-18T09:45:20.327Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method closeContext"}
+{"level":30,"time":"2025-08-18T09:45:20.343Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-08-18T09:45:20.343Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2025-08-18T09:45:20.387Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"Start of node method closeAllBrowsers"}
+{"level":30,"time":"2025-08-18T09:45:20.496Z","pid":130335,"hostname":"tleuser-Latitude-3410","msg":"End of node method closeAllBrowsers"}

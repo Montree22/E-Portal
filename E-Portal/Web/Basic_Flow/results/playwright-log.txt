@@ -1,0 +1,109 @@
+{"level":30,"time":"2025-06-19T08:40:05.606Z","pid":29753,"hostname":"linux","msg":"Listening on 40897"}
+(node:29753) DeprecationWarning: Calling start() is no longer necessary. It can be safely omitted.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{"level":30,"time":"2025-06-19T08:40:05.670Z","pid":29753,"hostname":"linux","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:05.671Z","pid":29753,"hostname":"linux","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:05.676Z","pid":29753,"hostname":"linux","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:05.676Z","pid":29753,"hostname":"linux","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/tluser/.local/lib/python3.8/site-packages/Browser/wrapper/index.js:10748:15)
+    at PlaywrightServer.getActiveBrowser (/home/tluser/.local/lib/python3.8/site-packages/Browser/wrapper/index.js:11364:59)
+    at PlaywrightServer.setTimeout (/home/tluser/.local/lib/python3.8/site-packages/Browser/wrapper/index.js:11603:57)
+    at Object.onReceiveHalfClose (/home/tluser/.local/lib/python3.8/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1425:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/tluser/.local/lib/python3.8/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:569:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/tluser/.local/lib/python3.8/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:609:14)
+    at ServerHttp2Stream.<anonymous> (/home/tluser/.local/lib/python3.8/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:376:18)
+    at ServerHttp2Stream.emit (node:events:531:35)
+    at endReadableNT (node:internal/streams/readable:1696:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
+=============================================================
+{"level":30,"time":"2025-06-19T08:40:05.699Z","pid":29753,"hostname":"linux","msg":"Start of node method newBrowser"}
+{"level":30,"time":"2025-06-19T08:40:06.033Z","pid":29753,"hostname":"linux","msg":"Adding browser to stack: chromium, version: 129.0.6668.29"}
+{"level":30,"time":"2025-06-19T08:40:06.034Z","pid":29753,"hostname":"linux","msg":"End of node method newBrowser"}
+{"level":30,"time":"2025-06-19T08:40:06.034Z","pid":29753,"hostname":"linux","msg":"Adding 0 contexts to browser"}
+{"level":30,"time":"2025-06-19T08:40:06.041Z","pid":29753,"hostname":"linux","msg":"Start of node method newContext"}
+{"level":30,"time":"2025-06-19T08:40:06.042Z","pid":29753,"hostname":"linux","msg":"currentBrowser: [object Object]"}
+{"level":30,"time":"2025-06-19T08:40:06.042Z","pid":29753,"hostname":"linux","msg":"Trace file: "}
+{"level":30,"time":"2025-06-19T08:40:06.054Z","pid":29753,"hostname":"linux","msg":"Changed active context"}
+{"level":30,"time":"2025-06-19T08:40:06.054Z","pid":29753,"hostname":"linux","msg":"End of node method newContext"}
+{"level":30,"time":"2025-06-19T08:40:06.063Z","pid":29753,"hostname":"linux","msg":"Start of node method newPage"}
+{"level":30,"time":"2025-06-19T08:40:06.063Z","pid":29753,"hostname":"linux","msg":"currentBrowser: [object Object]"}
+{"level":30,"time":"2025-06-19T08:40:06.212Z","pid":29753,"hostname":"linux","msg":"Video path: undefined"}
+{"level":30,"time":"2025-06-19T08:40:06.213Z","pid":29753,"hostname":"linux","msg":"Changed active page"}
+{"level":30,"time":"2025-06-19T08:40:08.342Z","pid":29753,"hostname":"linux","msg":"End of node method newPage"}
+{"level":30,"time":"2025-06-19T08:40:11.352Z","pid":29753,"hostname":"linux","msg":"Start of node method click"}
+{"level":30,"time":"2025-06-19T08:40:11.353Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with xpath=//button[contains(@class,\"btn-next\") and contains(@class,\"btn-ecom-theme\")] in page."}
+{"level":30,"time":"2025-06-19T08:40:11.515Z","pid":29753,"hostname":"linux","msg":"End of node method click"}
+{"level":30,"time":"2025-06-19T08:40:11.534Z","pid":29753,"hostname":"linux","msg":"Start of node method click"}
+{"level":30,"time":"2025-06-19T08:40:11.535Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with //button[contains(text(),\"คำนวณเบี้ยประกัน\")] in page."}
+{"level":30,"time":"2025-06-19T08:40:12.300Z","pid":29753,"hostname":"linux","msg":"End of node method click"}
+{"level":30,"time":"2025-06-19T08:40:12.309Z","pid":29753,"hostname":"linux","msg":"Start of node method click"}
+{"level":30,"time":"2025-06-19T08:40:12.309Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with xpath=//input[@aria-label=\"เลือกคำนำหน้า\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:13.810Z","pid":29753,"hostname":"linux","msg":"End of node method click"}
+{"level":30,"time":"2025-06-19T08:40:13.816Z","pid":29753,"hostname":"linux","msg":"Start of node method fillText"}
+{"level":30,"time":"2025-06-19T08:40:13.817Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with xpath=//input[@aria-label=\"เลือกคำนำหน้า\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:13.835Z","pid":29753,"hostname":"linux","msg":"End of node method fillText"}
+{"level":30,"time":"2025-06-19T08:40:13.842Z","pid":29753,"hostname":"linux","msg":"Start of node method waitForElementState"}
+{"level":30,"time":"2025-06-19T08:40:13.842Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with xpath=//div[@id=\"suggestions\"]//*[text()=\"นาย\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:13.851Z","pid":29753,"hostname":"linux","msg":"End of node method waitForElementState"}
+{"level":30,"time":"2025-06-19T08:40:13.856Z","pid":29753,"hostname":"linux","msg":"Start of node method click"}
+{"level":30,"time":"2025-06-19T08:40:13.857Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with xpath=//div[@id=\"suggestions\"]//*[text()=\"นาย\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:13.947Z","pid":29753,"hostname":"linux","msg":"End of node method click"}
+{"level":30,"time":"2025-06-19T08:40:13.954Z","pid":29753,"hostname":"linux","msg":"Start of node method typeText"}
+{"level":30,"time":"2025-06-19T08:40:13.954Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with //div//input[@formcontrolname=\"firstname\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:14.008Z","pid":29753,"hostname":"linux","msg":"End of node method typeText"}
+{"level":30,"time":"2025-06-19T08:40:14.017Z","pid":29753,"hostname":"linux","msg":"Start of node method typeText"}
+{"level":30,"time":"2025-06-19T08:40:14.017Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with //div//input[@formcontrolname=\"lastname\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:14.070Z","pid":29753,"hostname":"linux","msg":"End of node method typeText"}
+{"level":30,"time":"2025-06-19T08:40:14.079Z","pid":29753,"hostname":"linux","msg":"Start of node method typeText"}
+{"level":30,"time":"2025-06-19T08:40:14.079Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with //div//input[@formcontrolname=\"email\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:14.350Z","pid":29753,"hostname":"linux","msg":"End of node method typeText"}
+{"level":30,"time":"2025-06-19T08:40:14.358Z","pid":29753,"hostname":"linux","msg":"Start of node method typeText"}
+{"level":30,"time":"2025-06-19T08:40:14.358Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with //div//input[@formcontrolname=\"phone\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:14.539Z","pid":29753,"hostname":"linux","msg":"End of node method typeText"}
+{"level":30,"time":"2025-06-19T08:40:15.555Z","pid":29753,"hostname":"linux","msg":"Start of node method click"}
+{"level":30,"time":"2025-06-19T08:40:15.555Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with xpath=//input[@placeholder=\"อาชีพ / ลักษณะงาน\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:15.807Z","pid":29753,"hostname":"linux","msg":"End of node method click"}
+{"level":30,"time":"2025-06-19T08:40:15.812Z","pid":29753,"hostname":"linux","msg":"Start of node method fillText"}
+{"level":30,"time":"2025-06-19T08:40:15.812Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with xpath=//input[@placeholder=\"อาชีพ / ลักษณะงาน\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:15.830Z","pid":29753,"hostname":"linux","msg":"End of node method fillText"}
+{"level":30,"time":"2025-06-19T08:40:15.835Z","pid":29753,"hostname":"linux","msg":"Start of node method waitForElementState"}
+{"level":30,"time":"2025-06-19T08:40:15.835Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with xpath=//div[@id=\"calculateInsure\"]//*[text()=\"คนงานโรงโม่หิน / คนงานปฏิบัติงาน\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:15.842Z","pid":29753,"hostname":"linux","msg":"End of node method waitForElementState"}
+{"level":30,"time":"2025-06-19T08:40:15.847Z","pid":29753,"hostname":"linux","msg":"Start of node method click"}
+{"level":30,"time":"2025-06-19T08:40:15.847Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with xpath=//div[@id=\"calculateInsure\"]//*[text()=\"คนงานโรงโม่หิน / คนงานปฏิบัติงาน\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:15.947Z","pid":29753,"hostname":"linux","msg":"End of node method click"}
+{"level":30,"time":"2025-06-19T08:40:15.954Z","pid":29753,"hostname":"linux","msg":"Start of node method click"}
+{"level":30,"time":"2025-06-19T08:40:15.954Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with xpath=//*[@id=\"privacyPolicy\"] in page."}
+{"level":30,"time":"2025-06-19T08:40:16.085Z","pid":29753,"hostname":"linux","msg":"End of node method click"}
+{"level":30,"time":"2025-06-19T08:40:26.103Z","pid":29753,"hostname":"linux","msg":"Start of node method click"}
+{"level":30,"time":"2025-06-19T08:40:26.103Z","pid":29753,"hostname":"linux","msg":"Strict mode is enabled, find Locator with //*[@id=\"calculateInsure\"]/app-online-insurance/div/div/div/div[2]/div/div[2]/form/div/div[16]/button in page."}
+{"level":30,"time":"2025-06-19T08:40:26.226Z","pid":29753,"hostname":"linux","msg":"End of node method click"}
+{"level":30,"time":"2025-06-19T08:40:26.261Z","pid":29753,"hostname":"linux","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:26.268Z","pid":29753,"hostname":"linux","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:26.277Z","pid":29753,"hostname":"linux","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:26.286Z","pid":29753,"hostname":"linux","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:26.296Z","pid":29753,"hostname":"linux","msg":"Changed active context"}
+{"level":30,"time":"2025-06-19T08:40:26.296Z","pid":29753,"hostname":"linux","msg":"Changing current active page: page=b4bce8e9-b486-40fd-89ef-71423604f894"}
+{"level":30,"time":"2025-06-19T08:40:26.297Z","pid":29753,"hostname":"linux","msg":"Changed active page"}
+{"level":30,"time":"2025-06-19T08:40:26.310Z","pid":29753,"hostname":"linux","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:26.316Z","pid":29753,"hostname":"linux","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:26.327Z","pid":29753,"hostname":"linux","msg":"Start of node method switchBrowser"}
+{"level":30,"time":"2025-06-19T08:40:26.329Z","pid":29753,"hostname":"linux","msg":"End of node method switchBrowser"}
+{"level":30,"time":"2025-06-19T08:40:26.339Z","pid":29753,"hostname":"linux","msg":"Start of node method switchBrowser"}
+{"level":30,"time":"2025-06-19T08:40:26.341Z","pid":29753,"hostname":"linux","msg":"End of node method switchBrowser"}
+{"level":30,"time":"2025-06-19T08:40:26.349Z","pid":29753,"hostname":"linux","msg":"Changing current active page: page=b4bce8e9-b486-40fd-89ef-71423604f894"}
+{"level":30,"time":"2025-06-19T08:40:26.349Z","pid":29753,"hostname":"linux","msg":"Changed active page"}
+{"level":30,"time":"2025-06-19T08:40:26.365Z","pid":29753,"hostname":"linux","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:26.376Z","pid":29753,"hostname":"linux","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:26.383Z","pid":29753,"hostname":"linux","msg":"Changed active context"}
+{"level":30,"time":"2025-06-19T08:40:26.384Z","pid":29753,"hostname":"linux","msg":"Changing current active page: page=b4bce8e9-b486-40fd-89ef-71423604f894"}
+{"level":30,"time":"2025-06-19T08:40:26.384Z","pid":29753,"hostname":"linux","msg":"Changed active page"}
+{"level":30,"time":"2025-06-19T08:40:26.391Z","pid":29753,"hostname":"linux","msg":"Start of node method closeContext"}
+{"level":30,"time":"2025-06-19T08:40:26.415Z","pid":29753,"hostname":"linux","msg":"Removed page=a30c4472-2dae-4650-8207-e12eb1a703f7 from context=96c47422-13c0-4d1b-a3b7-bd0c758db14e page stack"}
+{"level":30,"time":"2025-06-19T08:40:26.458Z","pid":29753,"hostname":"linux","msg":"End of node method closeContext"}
+{"level":30,"time":"2025-06-19T08:40:26.483Z","pid":29753,"hostname":"linux","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:26.484Z","pid":29753,"hostname":"linux","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2025-06-19T08:40:26.579Z","pid":29753,"hostname":"linux","msg":"Start of node method closeAllBrowsers"}
+{"level":30,"time":"2025-06-19T08:40:26.745Z","pid":29753,"hostname":"linux","msg":"End of node method closeAllBrowsers"}
